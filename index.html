@@ -52,8 +52,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;heigh
 .dl:hover{color:#d2b8ff}
 .por{position:relative;align-self:end;aspect-ratio:4/4.4;max-height:520px;width:100%}
 .por img,.por svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(1) contrast(1.05)}
-.por img{z-index:1}
-.por::after{z-index:2;content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,var(--bg))}
+.por::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,var(--bg))}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:28px 16px;text-align:center;position:relative;z-index:2;margin-top:-8px}
 .stats b{display:block;color:var(--gold);font-size:clamp(32px,4vw,44px);font-weight:600;line-height:1.1}
 .stats span{display:block;font-size:14px;color:#e5e7eb;max-width:13em;margin:6px auto 0;line-height:1.35}
@@ -78,7 +77,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;heigh
     </div>
   </div>
   <div class="por" id="por">
-    <img src="photo.jpeg" alt="Portrait of Emran Hossain Rabbi" onerror="this.remove()">
+    <img src="photo.jpg" alt="Portrait of Emran Hossain Rabbi" onerror="this.remove()">
     <svg viewBox="0 0 400 440" aria-hidden="true">
       <defs><radialGradient id="gl" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#3a3f4c"/><stop offset="1" stop-color="#121317"/></radialGradient></defs>
       <rect width="400" height="440" fill="url(#gl)"/>
@@ -100,7 +99,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;heigh
   <div class="stats">
     <div><b>4+</b><span>Years in software quality assurance</span></div>
     <div><b>5</b><span>Teams worked with since 2021</span></div>
-    <div><b>3</b><span>AI-powered VS Code extensions built</span></div>
+    <div><b>4</b><span>AI-powered VS Code extensions built</span></div>
     <div><b>3</b><span>Enterprise products tested end to end</span></div>
   </div>
 </div>
@@ -151,7 +150,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;heigh
 </section>
 
 <style>
-.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .tool{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:border-color .2s}
 .tool:hover{border-color:var(--gold)}
 .tool .cmd{font:13px "Fira Code",monospace;color:var(--code)}
@@ -164,7 +163,8 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;heigh
 .pj h3{font-size:18px;font-weight:600}
 .pj p{margin:6px 0 0;color:var(--mute);font-size:15px}
 .sub{color:#d7dae2;font-weight:600;font-size:18px;margin:56px 0 18px}
-@media(max-width:900px){.tools,.proj{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.proj{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.tools{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="sec wrap" id="work">
   <h2 class="title">Things I've Built</h2>
@@ -210,7 +210,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 const rowsG=document.getElementById('rows');
 rowsG.innerHTML=[0,1,2,3,4,5,6].map(i=>`<circle cx="146" cy="${100+i*38}" r="7" fill="${i==4?'#9ca3af':'#e5e7eb'}"/><rect x="162" y="${96+i*38}" width="${92-(i*23)%40}" height="8" rx="4" fill="#4b5060"/>`).join('');
 
-const words=['automate tests for mobile apps','build AI tools for QA','write Playwright suites','hunt bugs before users do','load-test with k6'];
+const words=['automate tests for mobile apps','build AI tools for QA','generate API tests with AI','write Playwright suites','hunt bugs before users do','load-test with k6'];
 const ty=document.getElementById('ty');
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   let w=0,c=words[0].length,del=true;
@@ -228,7 +228,7 @@ const jobs=[
  {k:'Dream71',c:'#93c5fd',ab:'D7',t:'QA Intern',o:'Dream 71',w:'Mar 2022 – Apr 2022',d:'MAR 2022',b:['Performed manual testing across multiple environments.','Wrote foundational test plans and scripts and tracked bugs in Jira.']},
  {k:'Unidevgo',c:'#2dd4bf',ab:'U',t:'Junior Software QA Engineer',o:'Unidevgo',w:'Sep 2022 – Dec 2022',d:'SEP 2022',b:['Ran cross-platform mobile app testing on BrowserStack.','Performed functional, regression and compatibility testing across devices and platforms.','Authored test plans, test cases and scripts from product requirements.','Documented and verified defects in Jira.']},
  {k:'Nilavo',c:'#a855f7',ab:'N',t:'Junior Software QA Engineer',o:'Nilavo Technologies Limited',w:'Jan 2023 – Jan 2024',d:'JAN 2023',b:['Wrote, reviewed and refactored UI and API automation in Playwright and Cypress.','Set up and maintained test environments: virtual machines, servers and databases.','Configured and tested Microsoft Outlook add-ins, Active Directory and Exchange servers.','Ran end-to-end manual testing, managed bugs in Jira and mentored QA interns.']},
- {k:'TherapBD',c:'#f0821e',ab:'T',t:'Software Engineer II, QA',o:'Therap BD Limited',w:'Feb 2024 – Present',d:'FEB 2024',b:['Lead R&D in AI-driven QA automation with Gemini CLI and Playwright for intelligent test generation and context-aware execution.','Build end-to-end automation with Playwright and Cypress.','Automate mobile app modules with Mobilewright: reusable scenarios, element interactions and assertions that widen regression coverage.','Created three AI-powered VS Code extensions for test running, load testing and visual regression.']}
+ {k:'TherapBD',c:'#f0821e',ab:'T',t:'Software Engineer II, QA',o:'Therap BD Limited',w:'Feb 2024 – Present',d:'FEB 2024',b:['Lead R&D in AI-driven QA automation with Gemini CLI and Playwright for intelligent test generation and context-aware execution.','Build end-to-end automation with Playwright and Cypress.','Automate mobile app modules with Mobilewright: reusable scenarios, element interactions and assertions that widen regression coverage.','Created four AI-powered VS Code extensions for test running, API testing, load testing and visual regression.']}
 ];
 const track=document.getElementById('track'),det=document.getElementById('det');
 track.innerHTML=jobs.map((j,i)=>`<button class="pill" role="tab" id="tab${i}" style="--c:${j.c}" aria-selected="false">${j.k}</button>`).join('');
@@ -256,6 +256,7 @@ document.getElementById('sk').innerHTML=skills.map(([h,l])=>`<div class="skc"><h
 
 const tools=[
  {c:'> run --analyze',n:'Playwright Test Runner & AI Failure Analyzer',d:'A VS Code extension with a GUI for running Playwright tests and Gemini-powered root-cause analysis that diagnoses failures instantly.',t:['Playwright','Gemini','VS Code']},
+ {c:'> api --generate',n:'AI-API-Testing-Framework',d:'A reusable VS Code extension and dynamic API testing framework. It parses API payloads and PDF documentation to generate, run and validate exhaustive positive and negative test scenarios, with Ajv JSON Schema validation, dynamic authentication and automated Markdown execution reports.',t:['Playwright','Ajv','Gemini','GPT-4o','Claude','Groq']},
  {c:'> k6 --genai',n:'k6 GenAI Runner',d:'Zero-code k6 load generation inside the IDE, with Gemini, GPT-4o and Claude turning raw telemetry into actionable engineering fixes.',t:['k6','Multi-LLM','Performance']},
  {c:'> diff --vision',n:'AI-Visual-Regression',d:'Compares baseline and candidate environments with Playwright and vision models to catch layout shifts, CSS breakage, missing elements and subtle visual defects.',t:['Playwright','Vision AI','Visual QA']}
 ];
